@@ -1,0 +1,143 @@
+{
+  "name": "DAILY MOTIVATION",
+  "nodes": [
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "hour": 7
+            }
+          ]
+        }
+      },
+      "id": "190f6beb-f26e-40fe-a99c-3520acbdc31a",
+      "name": "Cron",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        544,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.unsplash.com/photos/random?query=motivation&orientation=landscape&count=3&client_id=PEGWIGPsFAW1HbWKSuaBb5U88c3sUzkCxARw_bQcAfY",
+        "options": {}
+      },
+      "id": "888c491d-2e7c-44ff-9da0-477fada344a0",
+      "name": "Get Random Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1vB1QH-rQdtR6M3qQw1tx5Jg8ff5wVy6uAErvkzsGBWU",
+          "mode": "list",
+          "cachedResultName": "FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vB1QH-rQdtR6M3qQw1tx5Jg8ff5wVy6uAErvkzsGBWU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 167763492,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vB1QH-rQdtR6M3qQw1tx5Jg8ff5wVy6uAErvkzsGBWU/edit#gid=167763492"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        176
+      ],
+      "id": "fe85fc2c-2df3-4e61-a176-a3b299285e93",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Zjjq0Q6HMmmJbOeC",
+          "name": "Google Sheets account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get row(s) in sheet').item.json['Email id'] }}",
+        "subject": "=HEYY here is your daily motivation",
+        "message": "=HEYY {{ $('Get row(s) in sheet').item.json.name }}\nHERE IS UR DAILY DOSE OF MOTIVATION-:\n.\n.\n.\n.\n\n\n\n\nCLICK TO UNVEIL UR TRUE POTENTIAL\n\n{{ $json['0'].urls.raw }}........\nIf its not a quote just enjoy the beautiful photo and you r good to go today.\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1360,
+        352
+      ],
+      "id": "3d7651f7-0ff7-4678-8e1e-2254550e0182",
+      "name": "Send a message",
+      "webhookId": "518d8850-65c5-456f-b6c9-81b3a88654f7",
+      "notesInFlow": false,
+      "executeOnce": false,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "40rEfFw7tuGFXhEc",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cron": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Random Image": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get Random Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "07242489-10c1-4630-93d7-21f07d532efc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3fde8584a1ad52384606d2d4776f792a042661726257674cc899ce0b2ddad0e8"
+  },
+  "id": "bltvLKEfBSBl7ArJ",
+  "tags": []
+}
